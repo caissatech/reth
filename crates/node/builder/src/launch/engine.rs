@@ -172,7 +172,18 @@ impl EngineNodeLauncher {
         )?;
 
         // The new engine writes directly to static files. This ensures that they're up to the tip.
-        pipeline.move_to_static_files()?;
+        //
+        // Escape hatch for damaged snapshots: allow skipping this step to start the node even if
+        // receipts/static-file migration would fail. This is dangerous and can lead to incomplete
+        // static files (and potentially missing RPC data depending on configuration).
+        let skip_move_to_static_files = std::env::var("RETH_SKIP_MOVE_TO_STATIC_FILES")
+            .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+            .unwrap_or(false);
+        if skip_move_to_static_files {
+            warn!(target: "reth::cli", "Skipping pipeline.move_to_static_files due to RETH_SKIP_MOVE_TO_STATIC_FILES=1 (dangerous; static files may be incomplete)");
+        } else {
+            pipeline.move_to_static_files()?;
+        }
 
         let pipeline_events = pipeline.events();
 

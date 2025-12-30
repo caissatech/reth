@@ -162,8 +162,15 @@ impl<C: ChainSpecParser> EnvironmentArgs<C> {
         )?
         .with_prune_modes(prune_modes.clone());
 
-        // Check for consistency between database and static files.
-        if !access.is_read_only_inconsistent() &&
+        // Optional escape hatch: skip static file/database consistency checks when explicitly asked.
+        // This is dangerous but can be used to salvage a damaged snapshot in read-only scenarios.
+        let skip_consistency = std::env::var("RETH_SKIP_CONSISTENCY")
+            .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+            .unwrap_or(false);
+
+        // Check for consistency between database and static files unless explicitly skipped.
+        if !skip_consistency &&
+            !access.is_read_only_inconsistent() &&
             let Some(unwind_target) =
                 factory.static_file_provider().check_consistency(&factory.provider()?)?
         {
@@ -202,6 +209,10 @@ impl<C: ChainSpecParser> EnvironmentArgs<C> {
             // Move all applicable data from database to static files.
             pipeline.move_to_static_files()?;
             pipeline.unwind(unwind_target.unwind_target().expect("should exist"), None)?;
+        }
+
+        if skip_consistency {
+            warn!(target: "reth::cli", "Skipping storage consistency checks due to RETH_SKIP_CONSISTENCY=1 (dangerous; data may be inconsistent)");
         }
 
         Ok(factory)
