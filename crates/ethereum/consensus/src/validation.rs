@@ -26,7 +26,28 @@ where
     // Check if gas used matches the value set in header.
     let cumulative_gas_used =
         receipts.last().map(|receipt| receipt.cumulative_gas_used()).unwrap_or(0);
+    
+    // DEBUG: Log gas validation for blocks around our problematic blocks
+    let block_num = block.header().number();
+    let header_gas = block.header().gas_used();
+    let diff = cumulative_gas_used as i64 - header_gas as i64;
+    
+    // Log every 100k blocks, or if there's a mismatch, or for specific blocks
+    if block_num % 100000 == 0 || diff != 0 || 
+       block_num == 1383996 || block_num == 2327047 ||
+       (block_num >= 1383990 && block_num <= 1384000) ||
+       (block_num >= 2327040 && block_num <= 2327050) {
+        tracing::warn!(
+            "[RETH DEBUG] Block {} gas validation: header={} computed={} diff={}",
+            block_num, header_gas, cumulative_gas_used, diff
+        );
+    }
+    
     if block.header().gas_used() != cumulative_gas_used {
+        tracing::error!(
+            "[RETH DEBUG] GAS MISMATCH at block {}: header={} computed={} diff={}",
+            block_num, header_gas, cumulative_gas_used, diff
+        );
         return Err(ConsensusError::BlockGasUsed {
             gas: GotExpected { got: cumulative_gas_used, expected: block.header().gas_used() },
             gas_spent_by_tx: gas_spent_by_transactions(receipts),

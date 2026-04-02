@@ -1,0 +1,243 @@
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling foldhash v0.2.0
+   Compiling c-kzg v2.1.5
+   Compiling num-traits v0.2.19
+   Compiling miniz_oxide v0.8.9
+   Compiling bitflags v2.10.0
+   Compiling serde_json v1.0.145
+   Compiling tar-no-std v0.3.5
+   Compiling op-alloy-flz v0.13.1
+   Compiling flate2 v1.1.5
+   Compiling compression-codecs v0.4.35
+   Compiling procfs v0.17.0
+   Compiling num-integer v0.1.46
+   Compiling num-bigint v0.4.6
+   Compiling async-compression v0.4.36
+   Compiling tower-http v0.6.8
+   Compiling hashbrown v0.16.1
+   Compiling const-hex v1.17.0
+   Compiling semver v1.0.27
+   Compiling camino v1.2.2
+   Compiling ark-ff-macros v0.5.0
+   Compiling alloy-sol-macro-input v1.5.1
+   Compiling rustc_version v0.4.1
+   Compiling curve25519-dalek v4.1.3
+   Compiling darling_core v0.21.3
+   Compiling either v1.15.0
+   Compiling smallvec v1.15.1
+   Compiling cargo-platform v0.1.9
+   Compiling indexmap v2.12.1
+   Compiling icu_normalizer v2.0.1
+   Compiling itertools v0.14.0
+   Compiling itertools v0.13.0
+   Compiling itertools v0.10.5
+   Compiling cargo_metadata v0.19.2
+   Compiling ark-ff v0.5.0
+   Compiling idna_adapter v1.2.1
+   Compiling idna v1.1.0
+   Compiling toml_edit v0.23.10+spec-1.0.0
+   Compiling alloy-sol-macro-expander v1.5.1
+   Compiling url v2.5.7
+   Compiling ed25519-dalek v2.2.0
+   Compiling proc-macro-crate v3.4.0
+   Compiling vergen v9.0.6
+   Compiling reqwest v0.12.26
+   Compiling enr v0.13.0
+   Compiling libp2p-identity v0.2.13
+   Compiling aquamarine v0.6.0
+   Compiling git2 v0.20.3
+   Compiling num_enum_derive v0.7.5
+   Compiling jsonrpsee-proc-macros v0.26.0
+   Compiling bindgen v0.71.1
+   Compiling prost-derive v0.14.1
+   Compiling darling_macro v0.21.3
+   Compiling multiaddr v0.18.2
+   Compiling darling v0.21.3
+   Compiling serde_with_macros v3.16.1
+   Compiling alloy-tx-macros v1.1.3
+   Compiling num_enum v0.7.5
+   Compiling revm-primitives v21.0.2
+   Compiling alloy-chains v0.2.23
+   Compiling boa_engine v0.21.0
+   Compiling discv5 v0.10.2
+   Compiling jsonrpsee v0.26.0
+   Compiling alloy-sol-macro v1.5.1
+   Compiling revm-bytecode v7.1.1
+   Compiling reth-ipc v1.9.3 (/home/schachk/Code/reth/crates/rpc/ipc)
+   Compiling op-alloy-rpc-jsonrpsee v0.23.1
+   Compiling prost v0.14.1
+   Compiling serde_with v3.16.1
+   Compiling alloy-sol-types v1.5.1
+   Compiling revm-state v8.1.1
+   Compiling alloy-hardforks v0.4.5
+   Compiling revm-database-interface v8.0.5
+   Compiling tonic-prost v0.14.2
+   Compiling alloy-op-hardforks v0.4.5
+   Compiling reth-ethereum-forks v1.9.3 (/home/schachk/Code/reth/crates/ethereum/hardforks)
+   Compiling opentelemetry-proto v0.31.0
+   Compiling revm-database v9.0.6
+   Compiling opentelemetry-http v0.31.0
+   Compiling reth-node-metrics v1.9.3 (/home/schachk/Code/reth/crates/node/metrics)
+   Compiling reth-optimism-forks v1.9.3 (/home/schachk/Code/reth/crates/optimism/hardforks)
+   Compiling vergen-git2 v1.0.7
+   Compiling opentelemetry-otlp v0.31.0
+   Compiling reth-node-core v1.9.3 (/home/schachk/Code/reth/crates/node/core)
+   Compiling alloy-eip7702 v0.6.3
+   Compiling reth-network-peers v1.9.3 (/home/schachk/Code/reth/crates/net/peers)
+   Compiling alloy-rpc-types-debug v1.1.3
+   Compiling reth-net-nat v1.9.3 (/home/schachk/Code/reth/crates/net/nat)
+   Compiling alloy-json-rpc v1.1.3
+   Compiling alloy-dyn-abi v1.5.1
+   Compiling reth-network-types v1.9.3 (/home/schachk/Code/reth/crates/net/network-types)
+   Compiling reth-ecies v1.9.3 (/home/schachk/Code/reth/crates/net/ecies)
+   Compiling reth-dns-discovery v1.9.3 (/home/schachk/Code/reth/crates/net/dns)
+   Compiling alloy-eips v1.1.3
+   Compiling revm-context-interface v13.1.0
+   Compiling reth-tracing-otlp v1.9.3 (/home/schachk/Code/reth/crates/tracing-otlp)
+   Compiling alloy-transport v1.1.3
+   Compiling reth-mdbx-sys v1.9.3 (/home/schachk/Code/reth/crates/storage/libmdbx-rs/mdbx-sys)
+   Compiling reth-tracing v1.9.3 (/home/schachk/Code/reth/crates/tracing)
+   Compiling alloy-pubsub v1.1.3
+   Compiling alloy-transport-http v1.1.3
+   Compiling revm-interpreter v31.1.0
+   Compiling revm-context v12.1.0
+   Compiling reth-discv4 v1.9.3 (/home/schachk/Code/reth/crates/net/discv4)
+   Compiling alloy-consensus v1.1.3
+   Compiling alloy-genesis v1.1.3
+   Compiling alloy-transport-ws v1.1.3
+   Compiling alloy-transport-ipc v1.1.3
+   Compiling reth-cli-util v1.9.3 (/home/schachk/Code/reth/crates/cli/util)
+   Compiling alloy-rpc-client v1.1.3
+   Compiling alloy-rpc-types-admin v1.1.3
+   Compiling alloy-network-primitives v1.1.3
+   Compiling alloy-consensus-any v1.1.3
+   Compiling alloy-rpc-types-engine v1.1.3
+   Compiling reth-era v1.9.3 (/home/schachk/Code/reth/crates/era)
+   Compiling alloy-rpc-types-eth v1.1.3
+   Compiling reth-era-downloader v1.9.3 (/home/schachk/Code/reth/crates/era-downloader)
+   Compiling alloy-rpc-types-beacon v1.1.3
+   Compiling reth-rpc-layer v1.9.3 (/home/schachk/Code/reth/crates/rpc/rpc-layer)
+   Compiling alloy-rpc-types-any v1.1.3
+   Compiling alloy-rpc-types v1.1.3
+   Compiling alloy-rpc-types-trace v1.1.3
+   Compiling alloy-rpc-types-mev v1.1.3
+   Compiling alloy-rpc-types-txpool v1.1.3
+   Compiling alloy-rpc-types-anvil v1.1.3
+   Compiling alloy-network v1.1.3
+   Compiling op-alloy-consensus v0.23.1
+   Compiling alloy-signer-local v1.1.3
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling reth-codecs v1.9.3 (/home/schachk/Code/reth/crates/storage/codecs)
+   Compiling op-alloy-rpc-types v0.23.1
+   Compiling op-alloy-rpc-types-engine v0.23.1
+   Compiling alloy-provider v1.1.3
+   Compiling op-alloy v0.23.1
+   Compiling reth-primitives-traits v1.9.3 (/home/schachk/Code/reth/crates/primitives-traits)
+   Compiling reth-prune-types v1.9.3 (/home/schachk/Code/reth/crates/prune/types)
+   Compiling ark-bn254 v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling reth-trie-common v1.9.3 (/home/schachk/Code/reth/crates/trie/common)
+   Compiling reth-ethereum-primitives v1.9.3 (/home/schachk/Code/reth/crates/ethereum/primitives)
+   Compiling reth-storage-errors v1.9.3 (/home/schachk/Code/reth/crates/storage/errors)
+   Compiling reth-optimism-primitives v1.9.3 (/home/schachk/Code/reth/crates/optimism/primitives)
+   Compiling reth-db-models v1.9.3 (/home/schachk/Code/reth/crates/storage/db-models)
+   Compiling reth-payload-validator v1.9.3 (/home/schachk/Code/reth/crates/payload/validator)
+   Compiling revm-precompile v31.0.0
+   Compiling reth-stages-types v1.9.3 (/home/schachk/Code/reth/crates/stages/types)
+   Compiling revm-handler v14.1.0
+   Compiling reth-db-api v1.9.3 (/home/schachk/Code/reth/crates/storage/db-api)
+   Compiling reth-config v1.9.3 (/home/schachk/Code/reth/crates/config)
+   Compiling revm-inspector v14.1.0
+   Compiling revm v33.1.0
+   Compiling op-revm v14.1.0
+   Compiling alloy-evm v0.25.2 (/home/schachk/Code/alloy-evm-fork/crates/evm)
+   Compiling reth-etl v1.9.3 (/home/schachk/Code/reth/crates/etl)
+   Compiling op-alloy-network v0.23.1
+   Compiling reth-chainspec v1.9.3 (/home/schachk/Code/reth/crates/chainspec)
+   Compiling reth-execution-types v1.9.3 (/home/schachk/Code/reth/crates/evm/execution-types)
+   Compiling reth-execution-errors v1.9.3 (/home/schachk/Code/reth/crates/evm/execution-errors)
+   Compiling alloy-op-evm v0.25.2 (/home/schachk/Code/alloy-evm-fork/crates/op-evm)
+   Compiling reth-libmdbx v1.9.3 (/home/schachk/Code/reth/crates/storage/libmdbx-rs)
+   Compiling reth-trie-sparse v1.9.3 (/home/schachk/Code/reth/crates/trie/sparse)
+   Compiling reth-eth-wire-types v1.9.3 (/home/schachk/Code/reth/crates/net/eth-wire-types)
+   Compiling reth-optimism-chainspec v1.9.3 (/home/schachk/Code/reth/crates/optimism/chainspec)
+   Compiling reth-discv5 v1.9.3 (/home/schachk/Code/reth/crates/net/discv5)
+   Compiling reth-consensus v1.9.3 (/home/schachk/Code/reth/crates/consensus/consensus)
+   Compiling reth-storage-api v1.9.3 (/home/schachk/Code/reth/crates/storage/storage-api)
+   Compiling reth-db v1.9.3 (/home/schachk/Code/reth/crates/storage/db)
+   Compiling reth-errors v1.9.3 (/home/schachk/Code/reth/crates/errors)
+   Compiling reth-consensus-common v1.9.3 (/home/schachk/Code/reth/crates/consensus/common)
+   Compiling reth-trie v1.9.3 (/home/schachk/Code/reth/crates/trie/trie)
+   Compiling reth-trie-sparse-parallel v1.9.3 (/home/schachk/Code/reth/crates/trie/sparse-parallel)
+   Compiling reth-evm v1.9.3 (/home/schachk/Code/reth/crates/evm/evm)
+   Compiling reth-optimism-storage v1.9.3 (/home/schachk/Code/reth/crates/optimism/storage)
+   Compiling reth-cli v1.9.3 (/home/schachk/Code/reth/crates/cli/cli)
+warning: unused import: `alloy_consensus::Transaction`
+  --> crates/evm/evm/src/execute.rs:12:5
+   |
+12 | use alloy_consensus::Transaction;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling reth-network-p2p v1.9.3 (/home/schachk/Code/reth/crates/net/p2p)
+   Compiling reth-eth-wire v1.9.3 (/home/schachk/Code/reth/crates/net/eth-wire)
+   Compiling reth-optimism-consensus v1.9.3 (/home/schachk/Code/reth/crates/optimism/consensus)
+   Compiling reth-rpc-convert v1.9.3 (/home/schachk/Code/reth/crates/rpc/rpc-convert)
+   Compiling reth-evm-ethereum v1.9.3 (/home/schachk/Code/reth/crates/ethereum/evm)
+warning: `reth-evm` (lib) generated 1 warning
+   Compiling reth-network-api v1.9.3 (/home/schachk/Code/reth/crates/net/network-api)
+   Compiling reth-downloaders v1.9.3 (/home/schachk/Code/reth/crates/net/downloaders)
+   Compiling reth-rpc-server-types v1.9.3 (/home/schachk/Code/reth/crates/rpc/rpc-server-types)
+   Compiling reth-chain-state v1.9.3 (/home/schachk/Code/reth/crates/chain-state)
+   Compiling reth-trie-db v1.9.3 (/home/schachk/Code/reth/crates/trie/db)
+   Compiling reth-revm v1.9.3 (/home/schachk/Code/reth/crates/revm)
+   Compiling reth-payload-primitives v1.9.3 (/home/schachk/Code/reth/crates/payload/primitives)
+   Compiling reth-transaction-pool v1.9.3 (/home/schachk/Code/reth/crates/transaction-pool)
+   Compiling reth-exex-types v1.9.3 (/home/schachk/Code/reth/crates/exex/types)
+   Compiling reth-payload-builder-primitives v1.9.3 (/home/schachk/Code/reth/crates/payload/builder-primitives)
+   Compiling reth-engine-primitives v1.9.3 (/home/schachk/Code/reth/crates/engine/primitives)
+   Compiling reth-node-types v1.9.3 (/home/schachk/Code/reth/crates/node/types)
+   Compiling reth-ethereum-engine-primitives v1.9.3 (/home/schachk/Code/reth/crates/ethereum/engine-primitives)
+   Compiling reth-provider v1.9.3 (/home/schachk/Code/reth/crates/storage/provider)
+   Compiling reth-payload-builder v1.9.3 (/home/schachk/Code/reth/crates/payload/builder)
+   Compiling reth-basic-payload-builder v1.9.3 (/home/schachk/Code/reth/crates/payload/basic)
+   Compiling reth-network v1.9.3 (/home/schachk/Code/reth/crates/net/network)
+   Compiling reth-engine-local v1.9.3 (/home/schachk/Code/reth/crates/engine/local)
+   Compiling reth-payload-util v1.9.3 (/home/schachk/Code/reth/crates/payload/util)
+   Compiling reth-node-ethstats v1.9.3 (/home/schachk/Code/reth/crates/node/ethstats)
+   Compiling reth-static-file v1.9.3 (/home/schachk/Code/reth/crates/static-file/static-file)
+   Compiling reth-prune v1.9.3 (/home/schachk/Code/reth/crates/prune/prune)
+   Compiling reth-trie-parallel v1.9.3 (/home/schachk/Code/reth/crates/trie/parallel)
+   Compiling reth-era-utils v1.9.3 (/home/schachk/Code/reth/crates/era-utils)
+   Compiling reth-db-common v1.9.3 (/home/schachk/Code/reth/crates/storage/db-common)
+   Compiling reth-stages-api v1.9.3 (/home/schachk/Code/reth/crates/stages/api)
+   Compiling reth-engine-tree v1.9.3 (/home/schachk/Code/reth/crates/engine/tree)
+   Compiling revm-inspectors v0.33.2
+   Compiling reth-rpc-eth-types v1.9.3 (/home/schachk/Code/reth/crates/rpc/rpc-eth-types)
+   Compiling reth-engine-service v1.9.3 (/home/schachk/Code/reth/crates/engine/service)
+   Compiling reth-engine-util v1.9.3 (/home/schachk/Code/reth/crates/engine/util)
+   Compiling reth-node-api v1.9.3 (/home/schachk/Code/reth/crates/node/api)
+   Compiling reth-rpc-eth-api v1.9.3 (/home/schachk/Code/reth/crates/rpc/rpc-eth-api)
+   Compiling reth-exex v1.9.3 (/home/schachk/Code/reth/crates/exex/exex)
+   Compiling reth-consensus-debug-client v1.9.3 (/home/schachk/Code/reth/crates/consensus/debug-client)
+   Compiling reth-stages v1.9.3 (/home/schachk/Code/reth/crates/stages/stages)
+   Compiling reth-node-events v1.9.3 (/home/schachk/Code/reth/crates/node/events)
+   Compiling reth-rpc-api v1.9.3 (/home/schachk/Code/reth/crates/rpc/rpc-api)
+   Compiling reth-optimism-evm v1.9.3 (/home/schachk/Code/reth/crates/optimism/evm)
+   Compiling reth-optimism-txpool v1.9.3 (/home/schachk/Code/reth/crates/optimism/txpool)
+   Compiling reth-optimism-payload-builder v1.9.3 (/home/schachk/Code/reth/crates/optimism/payload)
+   Compiling reth-optimism-flashblocks v1.9.3 (/home/schachk/Code/reth/crates/optimism/flashblocks)
+   Compiling reth-rpc-engine-api v1.9.3 (/home/schachk/Code/reth/crates/rpc/rpc-engine-api)
+   Compiling reth-invalid-block-hooks v1.9.3 (/home/schachk/Code/reth/crates/engine/invalid-block-hooks)
+   Compiling reth-rpc v1.9.3 (/home/schachk/Code/reth/crates/rpc/rpc)
+   Compiling reth-rpc-builder v1.9.3 (/home/schachk/Code/reth/crates/rpc/rpc-builder)
+   Compiling reth-node-builder v1.9.3 (/home/schachk/Code/reth/crates/node/builder)
+   Compiling reth-optimism-rpc v1.9.3 (/home/schachk/Code/reth/crates/optimism/rpc)
+   Compiling reth-cli-commands v1.9.3 (/home/schachk/Code/reth/crates/cli/commands)
+   Compiling reth-optimism-node v1.9.3 (/home/schachk/Code/reth/crates/optimism/node)
+   Compiling reth-optimism-cli v1.9.3 (/home/schachk/Code/reth/crates/optimism/cli)
+   Compiling op-reth v1.9.3 (/home/schachk/Code/reth/crates/optimism/bin)
+    Finished `release` profile [optimized] target(s) in 1m 33s

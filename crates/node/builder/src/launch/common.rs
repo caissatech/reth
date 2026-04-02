@@ -501,10 +501,17 @@ where
         )?
         .with_prune_modes(self.prune_modes());
 
+        // Optional escape hatch: skip static file/database consistency checks when explicitly asked.
+        // This is dangerous but can be used to salvage a damaged snapshot in read-only scenarios.
+        let skip_consistency = std::env::var("RETH_SKIP_CONSISTENCY")
+            .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+            .unwrap_or(false);
+
         // Check for consistency between database and static files. If it fails, it unwinds to
         // the first block that's consistent between database and static files.
-        if let Some(unwind_target) =
-            factory.static_file_provider().check_consistency(&factory.provider()?)?
+        if !skip_consistency &&
+            let Some(unwind_target) =
+                factory.static_file_provider().check_consistency(&factory.provider()?)?
         {
             // Highly unlikely to happen, and given its destructive nature, it's better to panic
             // instead.
@@ -550,6 +557,10 @@ where
             rx.await?.inspect_err(|err| {
                 error!(target: "reth::cli", unwind_target = %unwind_target, %err, "failed to run unwind")
             })?;
+        }
+
+        if skip_consistency {
+            warn!(target: "reth::cli", "Skipping storage consistency checks due to RETH_SKIP_CONSISTENCY=1 (dangerous; data may be inconsistent)");
         }
 
         Ok(factory)

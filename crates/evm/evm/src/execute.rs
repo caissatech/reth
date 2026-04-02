@@ -9,6 +9,7 @@ use alloy_evm::{
     block::{CommitChanges, ExecutableTx},
     Evm, EvmEnv, EvmFactory, RecoveredTx, ToTxEnv,
 };
+use alloy_consensus::Transaction;
 use alloy_primitives::{Address, B256};
 pub use reth_execution_errors::{
     BlockExecutionError, BlockValidationError, InternalBlockExecutionError,
@@ -583,13 +584,57 @@ where
         block: &RecoveredBlock<<Self::Primitives as NodePrimitives>::Block>,
     ) -> Result<BlockExecutionResult<<Self::Primitives as NodePrimitives>::Receipt>, Self::Error>
     {
+        let block_num = block.header().number();
+        
         let result = self
             .strategy_factory
             .executor_for_block(&mut self.db, block)
             .map_err(BlockExecutionError::other)?
             .execute_block(block.transactions_recovered())?;
 
+        // DEBUG: Check cache BEFORE merge_transitions for specific blocks
+        let target_bytes: [u8; 20] = [
+            0x58, 0x2d, 0x45, 0xad, 0x7b, 0x6d, 0xde, 0xa5, 0x73, 0x1a,
+            0x80, 0x79, 0x72, 0xa3, 0x72, 0xac, 0x32, 0xd9, 0x2d, 0x12
+        ];
+        let target_addr = Address::from(target_bytes);
+        
+        if block_num == 1383996 || block_num == 2327047 ||
+           (block_num >= 1383990 && block_num <= 1384000) ||
+           (block_num >= 2327040 && block_num <= 2327050) {
+            eprintln!("[RETH DEBUG] Block {} BEFORE merge_transitions:", block_num);
+            eprintln!("[RETH DEBUG]   cache has {} accounts", self.db.cache.accounts.len());
+            
+            // Check cache for target address
+            if let Some(cached_account) = self.db.cache.accounts.get(&target_addr) {
+                eprintln!(
+                    "[RETH DEBUG]   0x582d45ad in CACHE: status={:?} account={:?}",
+                    cached_account.status, cached_account.account.as_ref().map(|a| &a.info)
+                );
+            } else {
+                eprintln!("[RETH DEBUG]   0x582d45ad NOT in cache");
+            }
+        }
+
         self.db.merge_transitions(BundleRetention::Reverts);
+
+        // DEBUG: Check bundle_state AFTER merge_transitions
+        if block_num == 1383996 || block_num == 2327047 ||
+           (block_num >= 1383990 && block_num <= 1384000) ||
+           (block_num >= 2327040 && block_num <= 2327050) {
+            eprintln!("[RETH DEBUG] Block {} AFTER merge_transitions:", block_num);
+            eprintln!("[RETH DEBUG]   bundle_state has {} accounts", 
+                self.db.bundle_state.state.len());
+            
+            if let Some(account) = self.db.bundle_state.state.get(&target_addr) {
+                eprintln!(
+                    "[RETH DEBUG]   0x582d45ad in BUNDLE: info={:?} status={:?}",
+                    account.info, account.status
+                );
+            } else {
+                eprintln!("[RETH DEBUG]   0x582d45ad NOT in bundle_state! <-- POTENTIAL BUG");
+            }
+        }
 
         Ok(result)
     }

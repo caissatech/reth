@@ -488,9 +488,9 @@ alloy-chains = { version = "0.2.5", default-features = false }
 alloy-dyn-abi = "1.4.1"
 alloy-eip2124 = { version = "0.2.0", default-features = false }
 alloy-eip7928 = { version = "0.1.0" }
-alloy-evm = { version = "0.25.1", default-features = false }
+alloy-evm = { path = "/home/schachk/Code/alloy-evm-fork/crates/evm", default-features = false }
+alloy-op-evm = { path = "/home/schachk/Code/alloy-evm-fork/crates/op-evm", default-features = false }
 alloy-primitives = { version = "1.5.0", default-features = false, features = ["map-foldhash"] }
-alloy-rlp = { version = "0.3.10", default-features = false, features = ["core-net"] }
 alloy-sol-macro = "1.5.0"
 alloy-sol-types = { version = "1.5.0", default-features = false }
 alloy-trie = { version = "0.9.1", default-features = false }
@@ -524,9 +524,10 @@ alloy-transport = { version = "1.1.3" }
 alloy-transport-http = { version = "1.1.3", features = ["reqwest-rustls-tls"], default-features = false }
 alloy-transport-ipc = { version = "1.1.3", default-features = false }
 alloy-transport-ws = { version = "1.1.3", default-features = false }
+alloy-rlp = { version = "0.3", default-features = false }
 
 # op
-alloy-op-evm = { version = "0.25.0", default-features = false }
+# alloy-op-evm = { version = "0.25.0", default-features = false }
 alloy-op-hardforks = "0.4.4"
 op-alloy-rpc-types = { version = "0.23.1", default-features = false }
 op-alloy-rpc-types-engine = { version = "0.23.1", default-features = false }
